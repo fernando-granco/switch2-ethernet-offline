@@ -21,7 +21,7 @@ Everything works from the **command line**. The **GUI** (`SwitchOfflineEthernet.
 
 Pick one. Each option runs the same code. All but the exe need [Python](https://www.python.org/downloads/) 3.9 or newer and nothing else.
 
-- **GUI (exe)**: download `SwitchOfflineEthernet.exe` from [Releases](https://github.com/fernando-granco/switch2-ethernet-offline/releases). Python is not needed. As this changes your network configuration, it might give you an anti virus alert.
+- **GUI (exe)**: download `SwitchOfflineEthernet.exe` from [Releases](https://github.com/fernando-granco/switch2-ethernet-offline/releases). Python is not needed. Your antivirus may flag it; see below.
 - **Command line (zip)**:
   1. Download `switch2-offline-cli-<version>.zip` from [Releases](https://github.com/fernando-granco/switch2-ethernet-offline/releases) and extract it anywhere.
   2. In an administrator terminal, run `switch2-offline.cmd` from that folder in place of `switch2-offline` (in PowerShell, `.\switch2-offline.cmd start`). You can call it from any folder by its full path.
@@ -30,6 +30,13 @@ Pick one. Each option runs the same code. All but the exe need [Python](https://
   pip install git+https://github.com/fernando-granco/switch2-ethernet-offline
   ```
 - **From a clone**: run `python -m switch2_offline` in the repo folder. It behaves the same as `switch2-offline`.
+
+**Antivirus alerts:** some antivirus programs flag or quarantine `SwitchOfflineEthernet.exe`. Single-file Python exes (PyInstaller) unpack themselves when they start, and this one also asks for administrator rights and changes network and firewall settings. Antivirus programs often flag that combination, even when the program is harmless. You can check the file yourself:
+
+- The exe is built by GitHub Actions from the public source of that release's tag. The [build log](https://github.com/fernando-granco/switch2-ethernet-offline/actions) shows every step.
+- Each release lists the SHA-256 of its files. Compare it with `Get-FileHash SwitchOfflineEthernet.exe` in PowerShell.
+
+If you trust it, restore it from quarantine and allow only that file; don't turn off your antivirus. If you'd rather not, the command-line zip and `pip` options run the same code without an exe.
 
 ## Quick start (command line)
 
@@ -154,6 +161,7 @@ A manual console IP is the reliable choice, so DHCP is off by default. On Window
 | Symptom | Fix |
 | --- | --- |
 | Console: **2110-2963 Unable to obtain IP address** | The console is set to Automatic. Enter the manual settings, or try `--dhcp`. |
+| The exe disappears or is quarantined | Antivirus false positive: see [Antivirus alerts](#install), or use the command-line zip. |
 | `error: administrator rights are needed` | Open the terminal with *Run as administrator*. |
 | `refusing to set up: …` | Do what the message says (turn off routing/forwarding/ICS, remove the NAT, or disconnect the network that uses the same subnet). |
 | `WARN NOT ISOLATED: …` while running | Something changed after Start. Undo it (the message says what), or stop until it is fixed. |
